@@ -1,0 +1,14 @@
+# ── MaskRCNN car-mask model — MODEL 3 ──
+# NOTE: this is torchvision's COCO-pretrained maskrcnn used AS-IS for the car
+# mask. You usually do NOT train it. This config just registers the pretrained
+# weights into MLflow so serving can pull it by version like the other two.
+run_name: maskrcnn-coco-pretrained
+notes: "register COCO-pretrained maskrcnn — no fine-tuning"
+
+registered_model_name: dent-scratch-maskrcnn
+experiment: dent-scratch-maskrcnn
+
+hyperparams:
+  base_model: maskrcnn_resnet50_fpn
+  pretrained: true
+  finetune: false        # flip true + add data only if you ever fine-tune

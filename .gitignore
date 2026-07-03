@@ -1,0 +1,11 @@
+# NEVER commit these — they belong in DVC (data) / MLflow (models), not git
+data/
+*.pth
+*.pt
+*.onnx
+mlruns/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+val_predictions/
+crops/

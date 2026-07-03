@@ -1,0 +1,21 @@
+# ── SegFormer (dent/scratch semantic segmentation) — MODEL 1 ──
+# Edit THIS file to change hyperparams. Never hardcode in the .py.
+run_name: segformer-b2-baseline
+notes: "baseline run — cross entropy loss"
+
+registered_model_name: dent-scratch-segformer   # name in MLflow Registry
+experiment: dent-scratch-segformer
+
+data:
+  images_dir: data/dent_scratch/images       # pulled via `dvc pull`
+  labels_dir: data/dent_scratch/labelme      # labelme .json polygons
+  img_size: 1024
+  num_classes: 3                              # 0=bg 1=dent 2=scratch
+
+hyperparams:
+  base_model: nvidia/segformer-b2-finetuned-ade-512-512
+  loss: cross_entropy      # change to "focal" to try the FP-reduction idea
+  epochs: 30
+  batch_size: 4
+  lr: 0.0001
+  val_split: 0.2

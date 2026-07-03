@@ -1,0 +1,19 @@
+# ── DINOv2 TP/FP classifier (borderline-detection refiner) — MODEL 2 ──
+run_name: dino-vitb14-baseline
+notes: "baseline TP/FP head on frozen dinov2_vitb14"
+
+registered_model_name: dent-scratch-dino
+experiment: dent-scratch-dino
+
+data:
+  # crops sorted into class folders:  crops/Class1_TP/*.jpg  crops/Class2_FP/*.jpg
+  crops_dir: data/dino_crops
+  img_size: 224
+  num_classes: 2                # 0=Class2_FP 1=Class1_TP
+
+hyperparams:
+  backbone: dinov2_vitb14       # pulled via torch.hub, frozen
+  epochs: 40
+  batch_size: 32
+  lr: 0.0005
+  val_split: 0.2
